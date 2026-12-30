@@ -1,0 +1,25 @@
+== A BOOK THAT SOMEBODY ELSE LOOKS AFTER ==
+  couples in the book: 3
+
+== A SECOND CLERK WRITES ALONG ==
+  a second clerk in another house writes every line too, connected as: sync
+  only when both have written it, the couple hears: congratulations
+
+== FIRE IN THE OFFICE ==
+  somebody wants to marry right now: no answer, please try again in a moment
+  the second clerk takes over, under the same address
+  the couple tries again: congratulations
+  couples in the book: 5, nobody was lost
+
+== A READING ROOM ==
+  a copy for curious visitors, couples in it: 5
+  somebody wants to write in it: this book is only for reading
+  the copyist has a cup of tea, office: 6, reading room: 5
+  a little later,                office: 6, reading room: 6
+
+== A WHOLE YEAR CROSSED OUT ==
+  somebody has crossed out 2025, couples in the book: 5
+  the second clerk would have crossed it out as well: a copy is not a backup
+  a new book is made from the photograph of this morning: 6
+  the book in the office is still the same: 5
+  the missing ones are copied back: 7, and Zoe and Ben are still there: true
