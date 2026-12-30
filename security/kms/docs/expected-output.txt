@@ -1,0 +1,28 @@
+== A KEY THAT NEVER LEAVES THE BANK ==
+  the bank locks a note, can it still be read in the box: false
+  the bank opens it again: rose 3, cedar 1, a secret
+
+== A BOOK IS TOO BIG FOR THE COUNTER ==
+  a book of 10500 letters, the bank takes it: false
+  so the bank gives out a small key, twice: once open, once locked
+  the book is locked at home, and the locked small key is kept beside it
+  the bank unlocks the small key, the book is back: true
+
+== A LABEL THAT MUST BE RIGHT ==
+  opened with the label 'winter': yes
+  opened with the label 'summer': no
+  one single letter of the box changed: no
+
+== THE APPRENTICE ==
+  the apprentice locks a formula: allowed
+  the apprentice opens a box:     refused
+
+== A NEW LOCK, AND THE OLD BOXES ==
+  the bank has renewed the master key: 1 time
+  the box from before still opens: yes
+
+== CLOSED, BUT NOT THROWN AWAY ==
+  the master key is switched off, the box opens: no, the key is switched off
+  switched on again: yes
+  the shop wants to throw it away, the bank waits a week first: PendingDeletion
+  somebody remembers the boxes in the cellar, and calls it off: Disabled

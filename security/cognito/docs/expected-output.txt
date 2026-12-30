@@ -1,0 +1,30 @@
+== A NEW MEMBER ==
+  Mia wants the password 'rope': too easy to guess
+  a longer one: accepted
+  she wants to climb at once: please confirm your address first
+  after the code from her letter: welcome
+
+== A WRISTBAND INSTEAD OF A PASSWORD ==
+  with a wrong password: sorry, no
+  the wristband says who: mia, for how long: 60 minutes
+  anybody can read it, does it contain the password: false
+
+== THE HALL CHECKS IT ALONE ==
+  the turnstile knows the stamp of the reception, and lets her in: come in
+
+== SOMEBODY HELPS WITH A PEN ==
+  somebody writes another name on it: max
+  the turnstile: forged
+
+== ONLY FOR TRAINERS ==
+  Mia at the door of the store room: only for trainers
+  now she is a trainer, with the old wristband:  only for trainers
+  now she is a trainer, with a new wristband:    come in
+
+== WHEN THE HOUR IS OVER ==
+  an hour later: expired
+  the slip for renewing gets her a new one, without a password: true
+
+== A LOST WRISTBAND ==
+  Mia reports it, the reception accepts it: false
+  the turnstile, which asks nobody: come in

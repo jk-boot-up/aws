@@ -1,0 +1,29 @@
+== NOT WRITTEN ON THE DOOR ==
+  Tom, the messenger, asks the safe for 'club/door', and says at the door: silver owl
+  the door opens: true
+
+== A NEW PASSWORD, WITHOUT CLOSING THE CLUB ==
+  a new one is prepared, but everybody still gets: silver owl
+  the door learns it, somebody tries it out: true
+  only now do the labels move, everybody gets: blue lantern
+
+== THE GUEST WHO IS A LITTLE LATE ==
+  a guest comes with the old one: true
+  after the next change, 'silver owl' still opens: false
+
+== TOM HAS A GOOD MEMORY ==
+  Tom does not ask the safe every time, he remembers: silver owl, the door opens: false
+  after an hour he asks again: green piano, the door opens: true
+  questions to the safe: 2
+
+== THE BOARD IN THE HALL ==
+  not everything is a secret, on the board stands:
+  - /club/opens = 20:00
+  - /club/music/band = Trio Nora
+  - /club/music/until = 01:00
+  opens later today: 21:00, and before that it was: 20:00
+
+== THROWN AWAY BY MISTAKE ==
+  the secret is thrown away, can it be read: false
+  taken out of the bin within seven days: green piano
+  all passwords of the evening: [silver owl, blue lantern, green piano]
