@@ -1,0 +1,25 @@
+== GREENHOUSES IN ONE VALLEY ==
+  the valley 'eu-west-1' has greenhouses: [eu-west-1a, eu-west-1b, eu-west-1c]
+
+== A STORM ==
+  tables with roses:  {eu-west-1a=2, eu-west-1b=2, eu-west-1c=2}
+  tables with tulips: {eu-west-1a=6}
+  the lights go out in eu-west-1a
+  roses left:  4 of 6
+  tulips left: 0 of 6
+
+== THE NEXT VALLEY KNOWS NOTHING ==
+  a box for orders is put up in Ireland, boxes there: 1
+  boxes in Tokyo: 0
+
+== ONE NAME IN THE WHOLE WORLD ==
+  the seed store 'little-nursery-seeds' opens in Ireland
+  the same name again in Tokyo: refused, the name is taken
+
+== A COPY FAR AWAY ==
+  the old rose is lost in Ireland, in Tokyo there are still: the seeds of an old rose
+
+== THE WAY TO THE CUSTOMER ==
+  a question from Tokyo to Ireland and back takes at least 96 ms
+  within Tokyo: at least 1 ms
+  a page that asks 20 times, one after the other: at least 1920 ms

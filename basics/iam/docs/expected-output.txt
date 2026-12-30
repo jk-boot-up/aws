@@ -1,0 +1,24 @@
+== A NEW KEEPER ==
+  Mia works here since today, she reads the feeding plan of the lions: no, not allowed
+
+== A NOTE THAT OPENS A DOOR ==
+  the lions' plan:     yes
+  the penguins' plan:  yes
+  the medicine:        no, not allowed
+  changing a plan:     no, not allowed
+
+== ONE NOTE FOR ALL KEEPERS ==
+  Ben has no note of his own, but he is a keeper: yes
+
+== NO MEANS NO ==
+  Olga may do everything, the medicine: yes
+  but one note says no, the key of the lions: no, not allowed
+
+== A COAT FOR ONE AFTERNOON ==
+  Mia puts on the vet's coat, the medicine: yes
+  in the coat she is no keeper, the lions' plan: no, not allowed
+  who is that? assumed-role/vet/mia
+
+== A LOST KEY ==
+  somebody finds Mia's old key: no, nobody knows this key
+  Mia has a new one:            yes

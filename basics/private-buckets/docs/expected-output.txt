@@ -1,0 +1,20 @@
+== CLOSED FROM THE START ==
+  a stranger asks for the drawing: no
+  a stranger asks for the leaflet: no
+
+== A WINDOW FOR ONE SHELF ==
+  a note on the vault: everybody may read the leaflets
+  a stranger asks for the leaflet: 'soon in your town!'
+  a stranger asks for the drawing: no
+
+== THE WINDOW THAT WAS TOO WIDE ==
+  one star too many in the note, a stranger asks for the drawing: 'wings, pedals, a bell'
+  our own check, before a note is hung up: stop, this opens everything
+  the note is taken down, a stranger asks again: no
+
+== A LOCK ON EVERY DRAWER ==
+  the label says: locked with our own key: true
+
+== NOT EVEN THE INVENTOR ==
+  the contract has to be kept, throwing it away for good: refused, AccessDenied
+  hiding it is possible, and it is still there: signed by both
