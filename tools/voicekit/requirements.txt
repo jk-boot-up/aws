@@ -1,0 +1,9 @@
+# The voice (Piper, MIT) and the macOS-safe phonemiser it needs.
+piper-tts>=1.2
+phonemizer-fork>=3.3
+espeakng-loader>=0.2
+onnxruntime>=1.18
+# Kokoro (Apache 2.0) is kept as an alternative voice.
+kokoro-onnx>=0.4
+soundfile>=0.12
+numpy>=2
