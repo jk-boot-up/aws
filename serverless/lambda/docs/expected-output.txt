@@ -1,0 +1,24 @@
+== A BELL AT NIGHT ==
+  Ada rings: good evening Ada, here is the key
+
+== THE PORTER STAYS AWAKE FOR A WHILE ==
+  for Ada he had to get dressed first: true
+  Carl rings right after her, dressing again: false
+  guests this porter remembers: 2
+
+== TWO BELLS AT THE SAME TIME ==
+  a second porter comes for Dora, he had to get dressed: true
+  guests he remembers: 1, he has never heard of Ada
+
+== A WISH THAT CANNOT BE GRANTED ==
+  Emil wants the moon: java.lang.IllegalArgumentException, we do not have the moon
+  the next guest is not harmed: good evening Fay, here is the key
+
+== A STORY THAT TAKES TOO LONG ==
+  Gus wants a long story, after ten seconds: stopped
+  Hana rings, the porter had to get dressed again: true
+  guests he remembers now: 1, the others are forgotten
+
+== WHAT THE NIGHT COSTS ==
+  300 guests, a fifth of a second each, half a gigabyte: 30 gigabyte-seconds
+  a porter who sits there all night, 8 hours:            14400 gigabyte-seconds

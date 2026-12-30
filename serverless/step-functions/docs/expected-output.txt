@@ -1,0 +1,28 @@
+== A PLAN ON THE DOOR ==
+  a small flat, no piano, the plan ends: SUCCEEDED
+  steps that were ticked off: [Pack the rooms, Pack a room, Is there a piano?, Use the lift, Take the stairs, Ask for a signature]
+
+== ALL ROOMS AT THE SAME TIME ==
+  a big house with three rooms, boxes on the list: 3
+
+== A PIANO, OR NOT ==
+  the small flat passed 'Order a crane': false
+  the big house passed 'Order a crane':  true
+
+== THE LIFT IS BROKEN ==
+  tries with the lift: 3
+  then plan B: true
+
+== WAITING FOR A SIGNATURE ==
+  the new neighbour has to sign, the plan waits: true
+  the neighbour signs, the plan ends: SUCCEEDED
+  signed by: Mrs Green
+
+== THE DIARY OF THE MOVE ==
+  - Pack the rooms
+  - Pack a room
+  - Is there a piano?
+  - Order a crane
+  - Use the lift
+  - Take the stairs
+  - Ask for a signature

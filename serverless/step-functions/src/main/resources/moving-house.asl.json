@@ -1,0 +1,47 @@
+{
+  "Comment": "The plan of the move. Every box is a step, and Step Functions remembers which one is done.",
+  "StartAt": "Pack the rooms",
+  "States": {
+    "Pack the rooms": {
+      "Type": "Map",
+      "ItemsPath": "$.rooms",
+      "ItemProcessor": {
+        "StartAt": "Pack a room",
+        "States": {
+          "Pack a room": {
+            "Type": "Task",
+            "Resource": "arn:aws:states:::dynamodb:putItem",
+            "Parameters": { "TableName": "boxes", "Item": { "room": { "S.$": "$" } } },
+            "End": true
+          }
+        }
+      },
+      "ResultPath": null,
+      "Next": "Is there a piano?"
+    },
+    "Is there a piano?": {
+      "Type": "Choice",
+      "Choices": [ { "Variable": "$.piano", "BooleanEquals": true, "Next": "Order a crane" } ],
+      "Default": "Use the lift"
+    },
+    "Order a crane": { "Type": "Wait", "Seconds": 1, "Next": "Use the lift" },
+    "Use the lift": {
+      "Type": "Task",
+      "Comment": "The lift is a table that does not exist, so this step really fails.",
+      "Resource": "arn:aws:states:::dynamodb:putItem",
+      "Parameters": { "TableName": "lift", "Item": { "room": { "S": "all boxes" } } },
+      "Retry": [ { "ErrorEquals": [ "States.ALL" ], "IntervalSeconds": 1, "BackoffRate": 1.0, "MaxAttempts": 2 } ],
+      "Catch": [ { "ErrorEquals": [ "States.ALL" ], "ResultPath": "$.trouble", "Next": "Take the stairs" } ],
+      "ResultPath": null,
+      "Next": "Ask for a signature"
+    },
+    "Take the stairs": { "Type": "Pass", "Next": "Ask for a signature" },
+    "Ask for a signature": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::sqs:sendMessage.waitForTaskToken",
+      "Parameters": { "QueueUrl": "${DOORBELL}", "MessageBody": { "slip.$": "$$.Task.Token" } },
+      "ResultPath": "$.signature",
+      "End": true
+    }
+  }
+}

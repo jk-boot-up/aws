@@ -1,0 +1,20 @@
+== ONE BELL FOR THE WHOLE TOWN ==
+  a wedding is rung out, the bell worked: true
+  nobody is listening yet, and nobody complains
+
+== WHO WANTS TO HEAR WHAT ==
+  a wedding and a fire, the newspaper hears: 2, the fire brigade: 1
+
+== ONLY FROM THE THIRD FLOOR UP ==
+  two fires, on the first and on the fifth floor, the long ladder is called: 1 time
+
+== JUST THE ADDRESS, PLEASE ==
+  the driver does not read a long report, only: "Tower Street 9, floor 5"
+
+== SOMEBODY NEW IN TOWN ==
+  a florist opens and wants to hear of weddings, the bell ringer changes nothing
+  heard since then: 1, the wedding before that was missed
+
+== THE TOWN CHRONICLE ==
+  the chronicle is read out again, the florist hears: 2
+  but the newspaper hears it all again too: 2
