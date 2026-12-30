@@ -1,0 +1,8 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    { "Effect": "Allow", "Action": "s3:GetObject", "Resource": "arn:aws:s3:::cat-contest-photos/in/*" },
+    { "Effect": "Allow", "Action": "dynamodb:PutItem", "Resource": "arn:aws:dynamodb:eu-west-1:123456789012:table/cat-contest-entries" },
+    { "Effect": "Allow", "Action": "events:PutEvents", "Resource": "arn:aws:events:eu-west-1:123456789012:event-bus/default" }
+  ]
+}

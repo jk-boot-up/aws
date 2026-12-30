@@ -1,0 +1,33 @@
+== ONE PLAN FOR EVERYTHING ==
+  built from one file: Arrivals, DifficultCases, Entries, Jury, Photos, TellTheJury
+  letters waiting: 0, cats in the contest: 0
+
+== A CAT ARRIVES ==
+  Ada puts a picture into the bucket, and goes away
+  a letter lies in the letterbox: 1
+  the reception woke up, and wrote down: [Minka]
+  the jury has heard of it: [new cat: Minka]
+
+== MANY AT ONCE ==
+  three pictures in one minute, nobody has to wait, letters: 3
+  a little later, cats in the contest: 4, letters: 0
+
+== THE SAME LETTER TWICE ==
+  the last letter came once more, cats in the contest: 4
+  the jury was told again: false
+
+== THAT IS NOT A CAT ==
+  Emil has sent his shopping list, tries: 3
+  now it lies in the box for difficult cases: 1
+  Fay came after him, and did not have to wait for it: true
+
+== NO MORE THAN NECESSARY ==
+  the reception reads a picture:   allowed
+  the reception deletes a picture: refused
+
+== THE LIST FOR THE JURY ==
+  - Mia, sent by fay
+  - Minka, sent by ada
+  - Pepper, sent by dan
+  - Snow, sent by cleo
+  - Tiger, sent by ben

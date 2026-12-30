@@ -1,0 +1,95 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: A photo contest for cats, with everything it needs. Only the function is started by the program.
+
+Resources:
+  Arrivals:                     # A letter for every new picture.
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: cat-contest-arrivals
+      VisibilityTimeout: 1      # Short, so that the story does not take long. At AWS: six times as long as the function may run.
+      RedrivePolicy:
+        maxReceiveCount: 3
+        deadLetterTargetArn:
+          Fn::GetAtt: [DifficultCases, Arn]
+
+  DifficultCases:               # Letters that did not work three times.
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: cat-contest-difficult
+
+  PhotosMayWrite:               # Without this, S3 is not allowed to put a letter into the box.
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      Queues:
+        - Ref: Arrivals
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: s3.amazonaws.com }
+            Action: sqs:SendMessage
+            Resource:
+              Fn::GetAtt: [Arrivals, Arn]
+            Condition:
+              StringEquals:
+                aws:SourceAccount:
+                  Ref: AWS::AccountId
+
+  Photos:
+    Type: AWS::S3::Bucket
+    DependsOn: PhotosMayWrite
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketName: cat-contest-photos
+      NotificationConfiguration:
+        QueueConfigurations:
+          - Event: s3:ObjectCreated:*
+            Queue:
+              Fn::GetAtt: [Arrivals, Arn]
+
+  Entries:                      # The list of all cats.
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: cat-contest-entries
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: photo
+          AttributeType: S
+      KeySchema:
+        - AttributeName: photo
+          KeyType: HASH
+
+  Jury:                         # The jury reads its letters whenever it has time.
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: cat-contest-jury
+
+  BellMayWrite:                 # And the same for the bell.
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      Queues:
+        - Ref: Jury
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: events.amazonaws.com }
+            Action: sqs:SendMessage
+            Resource:
+              Fn::GetAtt: [Jury, Arn]
+            Condition:
+              ArnEquals:
+                aws:SourceArn:
+                  Fn::GetAtt: [TellTheJury, Arn]
+
+  TellTheJury:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: tell-the-jury
+      EventPattern:
+        source: [cat.contest]
+      Targets:
+        - Id: jury
+          Arn:
+            Fn::GetAtt: [Jury, Arn]
