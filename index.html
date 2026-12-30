@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWS without an account, told as stories</title>
+<meta name="description" content="Learn AWS on your own computer, without an account: every topic as one real-world story that you can watch and listen to.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<style>
+  :root { color-scheme: dark; --bg:#0f172a; --deep:#020617; --card:#1e293b; --line:#475569; --text:#e2e8f0; --soft:#a3b1c6; --accent:#a78bfa; --button:#7c3aed; }
+  :root[data-theme=light] { color-scheme: light; --bg:#f4f6fb; --deep:#ffffff; --card:#ffffff; --line:#b4bfcf; --text:#0f172a; --soft:#475569; --accent:#6d28d9; --button:#6d28d9; }
+  :root[data-theme=medium] { color-scheme: dark; --bg:#2b3648; --deep:#202a3a; --card:#3a475d; --line:#6b7c98; --text:#f1f5f9; --soft:#c3cede; --accent:#c4b5fd; --button:#7c3aed; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; padding:20px 16px 60px; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.5; }
+  .wrap { max-width:1060px; margin:0 auto; }
+  a { color:var(--accent); }
+  a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  header { display:flex; flex-wrap:wrap; gap:12px; align-items:flex-start; }
+  h1 { font-size:1.7rem; margin:0 0 4px; }
+  .sub { color:var(--soft); margin:0; max-width:44em; }
+  #theme { margin-left:auto; display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  #theme button { font:inherit; font-size:.9rem; border:0; padding:9px 13px; background:var(--card); color:var(--text); cursor:pointer; }
+  #theme button[aria-pressed=true] { background:var(--button); color:#fff; }
+  h2 { font-size:1.3rem; margin:36px 0 8px; }
+  h3 { font-size:.95rem; color:var(--soft); font-weight:600; margin:16px 0 8px; }
+  details { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:11px 16px; margin:8px 0; }
+  summary { cursor:pointer; font-weight:600; }
+  details p { color:var(--soft); margin:8px 0; }
+  details ul { margin:8px 0 4px; padding-left:1.2em; }
+  details li { margin:5px 0; }
+  #find { width:100%; font:inherit; padding:12px 14px; border-radius:10px; border:1px solid var(--line); background:var(--deep); color:var(--text); }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 0; }
+  .chips a { font-size:.82rem; text-decoration:none; color:var(--text); background:var(--card); border:1px solid var(--line); border-radius:999px; padding:5px 12px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:12px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; }
+  .card h4 { margin:0 0 4px; font-size:1.05rem; }
+  .card p { margin:0 0 8px; font-size:.92rem; }
+  .card .scene { color:var(--soft); font-style:italic; }
+  .card .local { font-size:.84rem; color:var(--soft); border-left:3px solid var(--accent); padding-left:9px; }
+  .links { margin-top:auto; padding-top:6px; display:flex; gap:14px; align-items:center; font-size:.9rem; }
+  .go { background:var(--button); color:#fff; text-decoration:none; border-radius:8px; padding:7px 12px; }
+  [hidden] { display:none !important; }
+  #none { color:var(--soft); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>AWS without an account, told as stories</h1>
+      <p class="sub">6 stories you can watch and listen to. Each one explains one part of Amazon Web Services from the beginning, with a small program that really runs on your own computer: no account, no credit card, no bill. A copy on your own computer cannot show everything, so every story also says what is missing. <a href="https://github.com/jk-boot-up/aws">All the code is on GitHub</a>.</p>
+    </div>
+    <span id="theme" role="group" aria-label="Colours"><button data-theme="light">Light</button><button data-theme="medium">Medium</button><button data-theme="dark">Dark</button></span>
+  </header>
+
+  <h2>Where to start</h2>
+  <details open><summary>The first evening</summary><p>Three ideas on which everything else at AWS rests.</p><ul><li><a href="basics/regions/docs/animation.html">Regions and zones</a>: where your things live</li><li><a href="basics/iam/docs/animation.html">IAM</a>: who may do what</li><li><a href="basics/private-buckets/docs/animation.html">Private buckets</a>: keeping a vault closed</li></ul></details>
+<details><summary>A program without a server</summary><p>From one small function to a whole plan. Nothing here runs while nobody needs it.</p><ul><li><a href="serverless/lambda/docs/animation.html">Lambda</a>: code that sleeps until something happens</li><li><a href="serverless/eventbridge/docs/animation.html">EventBridge</a>: telling everybody who wants to know</li><li><a href="serverless/step-functions/docs/animation.html">Step Functions</a>: many steps, and a plan B</li></ul></details>
+
+  <h2>All stories</h2>
+  <label for="find" class="sub">Find a service, or an idea such as "permission" or "copies"</label>
+  <input id="find" type="search" autocomplete="off">
+  <nav class="chips" aria-label="Categories"><a href="#the-basics">The basics</a><a href="#without-servers">Without servers</a></nav>
+  <p id="none" role="status" hidden>Nothing found. Try a shorter word.</p>
+  <section class="cat" id="the-basics"><h2>The basics</h2>
+<div class="group"><div class="cards">
+<article class="card"><h4>Regions and zones</h4><p>AWS is not one big computer in the sky. It is many groups of buildings around the world, and you decide in which of them your things live.</p><p class="scene">A flower nursery in Ireland, a storm, and customers in Japan.</p><p class="local"><b>Without an account:</b> the rules can be tried out: what lives where, and what is separate. Real distance, and a building that really fails, cannot.</p><div class="links"><a class="go" href="basics/regions/docs/animation.html">▶ Watch the story</a><a href="https://github.com/jk-boot-up/aws/tree/main/basics/regions">Code</a></div></article>
+<article class="card"><h4>IAM</h4><p>IAM decides who may do what in an AWS account. At first nobody may do anything, and every permission is written on a note.</p><p class="scene">A zoo with many doors, and a new keeper with a key that opens nothing.</p><p class="local"><b>Without an account:</b> works very well. The stand-in really checks every request against the notes, and says no.</p><div class="links"><a class="go" href="basics/iam/docs/animation.html">▶ Watch the story</a><a href="https://github.com/jk-boot-up/aws/tree/main/basics/iam">Code</a></div></article>
+<article class="card"><h4>Private buckets</h4><p>A bucket in S3 is closed from the start. Almost every famous leak happened because somebody opened it too wide.</p><p class="scene">An inventor, a rented vault, and a window that was too wide.</p><p class="local"><b>Without an account:</b> who may read is really checked. But the most important protection of the real AWS, the public access block, has no effect in the stand-in, and nothing is really encrypted.</p><div class="links"><a class="go" href="basics/private-buckets/docs/animation.html">▶ Watch the story</a><a href="https://github.com/jk-boot-up/aws/tree/main/basics/private-buckets">Code</a></div></article>
+</div></div>
+</section>
+<section class="cat" id="without-servers"><h2>Without servers</h2>
+<div class="group"><div class="cards">
+<article class="card"><h4>Lambda</h4><p>Lambda runs your code only when something happens. In between, there is no computer waiting, and nothing to pay for it.</p><p class="scene">A small hotel at night, and a porter who sleeps until somebody rings.</p><p class="local"><b>Without an account:</b> works well. The code runs in the image that Amazon itself publishes for Lambda. What is missing is Amazon&#x27;s part around it: starting more copies, permissions, and the bill.</p><div class="links"><a class="go" href="serverless/lambda/docs/animation.html">▶ Watch the story</a><a href="https://github.com/jk-boot-up/aws/tree/main/serverless/lambda">Code</a></div></article>
+<article class="card"><h4>EventBridge</h4><p>EventBridge is a bell for events: one side says what has happened, and rules decide who hears about it.</p><p class="scene">A small town, one bell, and listeners the bell ringer does not know.</p><p class="local"><b>Without an account:</b> works well. The rules really sort the events. How fast they arrive, and what happens when a listener is not there, cannot be seen.</p><div class="links"><a class="go" href="serverless/eventbridge/docs/animation.html">▶ Watch the story</a><a href="https://github.com/jk-boot-up/aws/tree/main/serverless/eventbridge">Code</a></div></article>
+<article class="card"><h4>Step Functions</h4><p>Step Functions follows a plan with many steps, remembers which ones are done, and knows what to do when one goes wrong.</p><p class="scene">A family moves house, with a plan on the door.</p><p class="local"><b>Without an account:</b> works well. The stand-in really follows the plan, with all its branches, repetitions and waiting. How long a plan can wait, and what it costs, cannot be seen.</p><div class="links"><a class="go" href="serverless/step-functions/docs/animation.html">▶ Watch the story</a><a href="https://github.com/jk-boot-up/aws/tree/main/serverless/step-functions">Code</a></div></article>
+</div></div>
+</section>
+</div>
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  function theme(name) {
+    root.setAttribute("data-theme", name);
+    try { localStorage.setItem("story-theme", name); } catch (e) {}
+    document.querySelectorAll("#theme button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.theme === name)); });
+  }
+  var saved = null;
+  try { saved = localStorage.getItem("story-theme"); } catch (e) {}
+  theme(saved || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
+  document.querySelectorAll("#theme button").forEach(function (b) { b.onclick = function () { theme(b.dataset.theme); }; });
+  var find = document.getElementById("find");
+  find.oninput = function () {
+    var words = find.value.toLowerCase().split(/\s+/).filter(Boolean), any = false;
+    document.querySelectorAll(".cat").forEach(function (cat) {
+      var title = cat.querySelector("h2").textContent, shown = false;
+      cat.querySelectorAll(".group").forEach(function (group) {
+        var some = false, h = group.querySelector("h3"), heading = h ? h.textContent : "";
+        group.querySelectorAll(".card").forEach(function (card) {
+          var text = (title + " " + heading + " " + card.textContent).toLowerCase();
+          card.hidden = !words.every(function (w) { return text.indexOf(w) >= 0; });
+          some = some || !card.hidden;
+        });
+        group.hidden = !some; shown = shown || some;
+      });
+      cat.hidden = !shown; any = any || shown;
+    });
+    document.getElementById("none").hidden = any;
+  };
+})();
+</script>
+</body>
+</html>
