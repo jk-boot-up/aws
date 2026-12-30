@@ -96,20 +96,24 @@ Databases that Amazon looks after.
 
 ## Running it safely
 
+Folder: [`operations/`](operations/)
+
 Seeing what happens, building it again from a file, and not being surprised by the bill.
 
 | Topic | Without an account |
 | --- | --- |
-| CloudFormation (planned) | works well |
-| CloudWatch (planned) | works partly |
-| Costs and budgets (planned) | works partly |
-| CloudFront and Route 53 (planned) | to read about, hardly to try out |
+| [CloudFormation](operations/cloudformation/) | works well |
+| [CloudWatch](operations/cloudwatch/) | works partly |
+| [Costs and budgets](operations/costs/) | works partly |
+| [CloudFront and Route 53](operations/cloudfront/) | to read about, hardly to try out |
 
 ## Everything together
+
+Folder: [`together/`](together/)
 
 One complete application, and how to get ready for a real account.
 
 | Topic | Without an account |
 | --- | --- |
-| A complete application (planned) | works partly |
-| The first real account (planned) | a page to read |
+| [A complete application](together/complete-application/) | works partly |
+| [The first real account](together/first-real-account/) | a page to read |

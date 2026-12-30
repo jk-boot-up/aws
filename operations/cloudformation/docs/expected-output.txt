@@ -1,0 +1,20 @@
+== ONE PLAN FOR EVERY TOWN ==
+  riverton: Animals, Photos, Tickets
+  hillford: Animals, Photos, Tickets
+  the address of the ticket line, told by the plan itself: ends with /riverton-tickets
+
+== SOMETHING IS MISSING IN THE ORDER ==
+  somebody forgets to name the town: refused, before anything was built
+
+== FIRST LOOK, THEN BUILD ==
+  - Add Loudspeaker
+  - Modify Tickets
+  nothing has happened yet, a ticket is held for: 30 seconds
+
+== ONLY WHAT IS DIFFERENT ==
+  riverton: Animals, Loudspeaker, Photos, Tickets
+  a ticket is held for: 90 seconds, in hillford still: 30
+
+== THE CIRCUS MOVES ON ==
+  one order, and in hillford the ticket lines are gone: true, the lists too: true
+  the photographs were marked 'keep', they are still there: elephant.jpg

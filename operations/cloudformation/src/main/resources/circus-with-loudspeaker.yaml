@@ -1,0 +1,46 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: A circus. The same in every town, only the name is different.
+
+Parameters:
+  Town:
+    Type: String
+
+Resources:
+  Tickets:                    # The line in front of the ticket office.
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName:
+        Fn::Sub: "${Town}-tickets"
+      VisibilityTimeout: 90
+
+  Animals:                    # Who eats what.
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName:
+        Fn::Sub: "${Town}-animals"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: name
+          AttributeType: S
+      KeySchema:
+        - AttributeName: name
+          KeyType: HASH
+
+  Photos:                     # These stay, even when the circus has long gone.
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketName:
+        Fn::Sub: "${Town}-circus-photos"
+
+  Loudspeaker:                # New: everybody who wants to can listen.
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName:
+        Fn::Sub: "${Town}-loudspeaker"
+
+Outputs:
+  TicketLine:
+    Value:
+      Ref: Tickets

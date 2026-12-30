@@ -132,7 +132,8 @@ STORY.nodes.forEach(function (n) {
   var g = el("g", { "class": "box", transform: "translate(" + at[n.id].x + "," + at[n.id].y + ")" }, boxLayer);
   el("rect", { x: -BW / 2, y: -BH / 2, width: BW, height: BH, rx: 12 }, g);
   el("text", { "class": "icon", y: -17 }, g, n.icon);
-  el("text", { "class": "name", y: 8 }, g, n.name);
+  var name = el("text", { "class": "name", y: 8 }, g, n.name), wide = name.getComputedTextLength();
+  if (wide > BW - 14) name.style.fontSize = parseFloat(getComputedStyle(name).fontSize) * (BW - 14) / wide + "px";   // a long name still fits
   var memo = [el("text", { "class": "memo", y: 27 }, g), el("text", { "class": "memo", y: 44 }, g)];
   var cross = el("path", { "class": "cross", d: "M" + (BW / 2 - 28) + " " + (-BH / 2 + 12) + "l14 14m0 -14l-14 14" }, g);
   boxes[n.id] = { g: g, memo: memo, cross: cross };
@@ -261,6 +262,8 @@ function tick(now) {
   draw();
   requestAnimationFrame(function (n) { if (id === frame) tick(n); });
 }
+// A page to read has no program, so there is no output to show.
+if (!steps.some(function (s) { return s.out.length; })) $("out").parentNode.style.display = "none";
 steps.forEach(function (s, i) {
   var b = document.createElement("button");
   b.textContent = s.title; b.onclick = function () { go(i); };

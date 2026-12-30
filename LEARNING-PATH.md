@@ -44,3 +44,17 @@ Begin with the question which database fits, and then look at two that Amazon ru
 - [Which database for what](databases/choosing/): where everything belongs
 - [RDS and Aurora](databases/rds/): one book, and a clerk who writes along
 - [ElastiCache](databases/elasticache/): a fast board in front of a slow book
+
+## Keeping an eye on it
+
+Building is only the beginning. These four are about the days after that, and about the bill.
+
+- [CloudFormation](operations/cloudformation/): everything from one plan
+- [CloudWatch](operations/cloudwatch/): numbers, a diary, and a bell
+- [Costs and budgets](operations/costs/): what is still running in the cellar
+- [CloudFront and Route 53](operations/cloudfront/): close to readers all over the world
+
+## Everything together
+
+- [A complete application](together/complete-application/): a photo contest for cats, where nobody has to wait at the door
+- [The first real account](together/first-real-account/): what to do before you turn the key

@@ -1,0 +1,25 @@
+== A NUMBER EVERY MINUTE ==
+  red wine,   ten minutes: 10 numbers, average 13.5, highest 25.0
+  white wine, ten minutes: 10 numbers, average 8.0, highest 8.0
+  the average looks fine, only the highest one shows that a door was open
+
+== WHEN SHOULD THE BELL RING? ==
+  the rule: too warm in 2 of the last 3 minutes
+  the open door, one minute at 25 degrees: OK
+
+== A WARM NIGHT ==
+  14, then 16, then 17 degrees: ALARM
+  the owner looks at the list of bells that ring: [red-wine-too-warm]
+
+== THE THERMOMETER SAYS NOTHING ==
+  one number, then silence for two minutes: ALARM
+  silence is not good news, somebody should go and look
+
+== THE DIARY OF THE NIGHT ==
+  the numbers say that it is warm, the diary says why:
+  - ERROR the cooling machine makes a strange noise
+  - ERROR the cooling machine has stopped
+
+== HOW LONG IS IT KEPT ==
+  pages are thrown away after: never, and every page costs money
+  and now after:               30 days

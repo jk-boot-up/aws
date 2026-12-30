@@ -1,0 +1,22 @@
+== A KIOSK IN EVERY CITY ==
+  two cities, a thousand readers each, trips to the printing house: 2
+
+== YESTERDAY'S PAPER ==
+  a new front page is printed, in Tokyo they read: sunny in May
+  a day later: rain in May
+
+== A MISTAKE ON THE FRONT PAGE ==
+  the printing house was wrong again, in Tokyo they read: rain in May
+  everybody is asked to throw it away, now they read: snow in May
+  easier: a new name for every new picture, /picture-2: a better picture
+
+== ONLY FOR SUBSCRIBERS ==
+  without a ticket: sorry, not without a valid ticket
+  with a ticket:    4 down: a bird that cannot fly
+  the ticket for another page: sorry, not without a valid ticket
+  two hours later:  sorry, not without a valid ticket
+
+== WHERE IS THE PAPER TODAY? ==
+  the sign says: go to 192.0.2.10
+  the house by the river is under water, the sign says: go to 192.0.2.20
+  but whoever has read the sign remembers it for: 60 seconds
