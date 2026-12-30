@@ -52,20 +52,22 @@ You bring the program, and Amazon looks after the computer under it.
 | Topic | Without an account |
 | --- | --- |
 | [Lambda](serverless/lambda/) | works well |
-| API Gateway (planned) | works partly |
+| [API Gateway](serverless/api-gateway/) | works partly |
 | [EventBridge](serverless/eventbridge/) | works well |
 | [Step Functions](serverless/step-functions/) | works well |
-| Kinesis (planned) | works partly |
+| [Kinesis](serverless/kinesis/) | works partly |
 
 ## Secrets and keys
+
+Folder: [`security/`](security/)
 
 Keeping passwords, keys and logins safe.
 
 | Topic | Without an account |
 | --- | --- |
-| KMS (planned) | works well |
-| Secrets Manager and Parameter Store (planned) | works well |
-| Cognito (planned) | works partly |
+| [KMS](security/kms/) | works well |
+| [Secrets Manager and Parameter Store](security/secrets-manager/) | works well |
+| [Cognito](security/cognito/) | works partly |
 
 ## Networks and servers
 

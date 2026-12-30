@@ -1,0 +1,27 @@
+== EVERY TIME GOES ONTO A BELT ==
+  belt 0: Ben, Cleo, Eva, Finn
+  belt 1: Ana, Dan
+  every runner always stays on the same belt
+
+== IN THE RIGHT ORDER ==
+  Ana, as she is read: [10 km, 20 km, 30 km]
+  the first four on belt 0: [Ben 10 km, Cleo 10 km, Eva 10 km, Finn 10 km]
+  the first two on belt 1:  [Ana 10 km, Dan 10 km]
+  who was first over a mat on different belts, no belt can say
+
+== TWO READERS, ONE RACE ==
+  the commentator has read: 18
+  the results team has read: 18, nothing was taken away
+
+== A COFFEE BREAK ==
+  the commentator reads five and puts in a bookmark
+  after the coffee it goes on with: Cleo 20 km, still to read: 7
+  without the bookmark, everything again: 17 read, 12 different
+
+== A STAR IN THE RACE ==
+  eighty runners, one report each: 8 belts are busy
+  one star, eighty reports:        1 belt is busy, and seven are of no help
+
+== THE RACE ONCE MORE ==
+  in the evening the photo team arrives, and reads from the start: 18
+  how long the belts keep everything: 24 hours

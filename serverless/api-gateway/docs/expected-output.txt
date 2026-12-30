@@ -1,0 +1,30 @@
+== ONE GATE FOR THE WHOLE CASTLE ==
+  GET /smith/Ada -> 200 a horseshoe for Ada
+  GET /bread     -> 200 a warm loaf
+  two craftsmen, but the visitor knows only one address
+
+== NOBODY OF THAT NAME ==
+  GET /dragon    -> 404 Not Found
+  POST /bread    -> 404 Not Found
+  visitors the craftsmen had to look at: 2
+
+== A NOTE FOR THE CRAFTSMAN ==
+  the gatekeeper wrote down for the last one: GET /bread
+  and for the smith: GET /smith/{name}, {name=Carl}
+
+== ONLY WITH A PASS ==
+  GET /treasure, no pass     -> 401 Unauthorized
+  GET /treasure, a paper hat -> 403 Forbidden
+  GET /treasure, a gold pass -> 200 the crown, please do not touch
+
+== A WHOLE COACH FULL OF GUESTS ==
+  GET /bread     -> 200 a warm loaf
+  GET /bread     -> 200 a warm loaf
+  GET /bread     -> 200 a warm loaf
+  GET /bread     -> 429 Too Many Requests
+  GET /bread     -> 429 Too Many Requests
+  two seconds later -> 200 a warm loaf
+
+== A CRAFTSMAN HAS A BAD DAY ==
+  GET /pots      -> 500 Internal Server Error
+  in the castle's own book: the kiln in cellar 4 has burst
