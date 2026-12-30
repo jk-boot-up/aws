@@ -1,0 +1,21 @@
+== ONE DOOR, THREE CHAIRS ==
+  six customers come in: {Anna=2, Bert=2, Cora=2}
+
+== A BARBER FEELS ILL ==
+  Bert does not answer well once, does he still get customers: true
+  twice in a row, does he still get customers: false, six customers: {Anna=3, Cora=3}
+  he answers well twice, and is back: {Anna=2, Bert=2, Cora=2}
+
+== CHILDREN GO UPSTAIRS ==
+  /kids/first-haircut: Dino
+  /haircut:            Anna
+
+== A NEW BARBER ON TRIAL ==
+  a hundred beards, Emma gets: 10, the others: 90
+
+== THE SAME CHAIR AS LAST TIME ==
+  a customer with a slip of paper, four more visits, always the same barber: true
+
+== NOBODY LEAVES HALF SHAVED ==
+  Cora goes home, new customers: {Anna=3, Bert=3}
+  the customer in her chair was finished by: Cora

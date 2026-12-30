@@ -1,0 +1,22 @@
+== ONE SHEET FOR EVERY PLOUGH ==
+  the sheet 'plough', page 1, says: which machine, how much fuel, what to do
+  processor: 256 of 1024, memory: 512 MB, ploughs on the road: 0
+
+== THREE PLOUGHS, ALWAYS ==
+  wanted: 3, the depot sends them out, on the road: 3
+
+== ONE SLIDES INTO THE DITCH ==
+  on the road: 2
+  the depot compares again, on the road: 3
+
+== BETTER SALT, WITHOUT A BREAK ==
+  page 2 of the sheet, on the road with page 2: 3, with page 1: 0
+  allowed are 3 to 6, the fewest at any moment: 3, the most: 4
+
+== SALT THAT RUINS THE ENGINE ==
+  page 3, ploughs that did not get out of the garage: 3
+  the depot goes back by itself, on the road with page 2: 3, fewest at any moment: 3
+
+== THE STORM IS OVER ==
+  wanted: 1, on the road: 1
+  last words of the two others: [back in the garage, back in the garage]

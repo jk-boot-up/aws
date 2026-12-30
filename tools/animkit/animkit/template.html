@@ -261,6 +261,8 @@ function tick(now) {
   draw();
   requestAnimationFrame(function (n) { if (id === frame) tick(n); });
 }
+// A page to read has no program, so there is no output to show.
+if (!steps.some(function (s) { return s.out.length; })) $("out").parentNode.style.display = "none";
 steps.forEach(function (s, i) {
   var b = document.createElement("button");
   b.textContent = s.title; b.onclick = function () { go(i); };

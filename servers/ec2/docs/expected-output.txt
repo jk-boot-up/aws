@@ -1,0 +1,31 @@
+== A COUNTER BY THE HOUR ==
+  t3.micro: 2 processors, 1 GB of memory
+  t3.large: 2 processors, 8 GB of memory
+  r7g.xlarge: 4 processors, 32 GB of memory
+  a small one is ordered, it is: running
+
+== CLOSED FOR THE NIGHT ==
+  in the evening: stopped, the disk is still there: true
+  in the morning: running, now as t3.large, the same inner address: true
+  given back for good: terminated
+
+== ONE SHEET FOR ALL COUNTERS ==
+  at least two, at most six, now open: 2
+
+== A COUNTER BREAKS DOWN ==
+  one is gone, open again: 2, of these new: 1
+
+== THE FIRST SNOW ==
+   9:00   40 guests,  20 for each of 2 counters -> 2
+  10:00   60 guests,  30 for each of 2 counters -> 2
+  11:00  180 guests,  90 for each of 2 counters -> 3
+  12:00  420 guests, 140 for each of 3 counters -> 6
+  13:00  480 guests,  80 for each of 6 counters -> 6
+  14:00  300 guests,  50 for each of 6 counters -> 5
+  15:00  120 guests,  24 for each of 5 counters -> 4
+  16:00   40 guests,  10 for each of 4 counters -> 3
+
+== WHAT THE DAY COSTS ==
+  counter hours with the manager: 31
+  six counters, open all day:     48
+  two counters, open all day:     16, and at noon 240 guests at each of them

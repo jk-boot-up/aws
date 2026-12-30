@@ -27,3 +27,20 @@ Keys, passwords and the people who log in. Read [IAM](basics/iam/) first, becaus
 - [KMS](security/kms/): a master key that nobody can take home
 - [Secrets Manager and Parameter Store](security/secrets-manager/): passwords that change without anybody waiting outside
 - [Cognito](security/cognito/): a wristband instead of a password
+
+## Computers that run all day
+
+First the network, then the computers in it, then the one who stands at the door.
+
+- [VPC](servers/vpc/): your own piece of land
+- [EC2 and Auto Scaling](servers/ec2/): computers by the hour, and more of them when it snows
+- [Load balancers](servers/load-balancers/): one door, many chairs
+- [ECS and Fargate](servers/ecs/): containers that are always there
+
+## Where the data lives
+
+Begin with the question which database fits, and then look at two that Amazon runs for you. S3 and DynamoDB are explained in the sister repository, and the main page links to them.
+
+- [Which database for what](databases/choosing/): where everything belongs
+- [RDS and Aurora](databases/rds/): one book, and a clerk who writes along
+- [ElastiCache](databases/elasticache/): a fast board in front of a slow book

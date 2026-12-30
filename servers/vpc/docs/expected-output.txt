@@ -1,0 +1,25 @@
+== A PIECE OF LAND OF YOUR OWN ==
+  a campsite with a meadow and a wood, pitches on the meadow: 251
+  one more field, right across the meadow: refused, that land is taken
+
+== THE ROAD TO THE OUTSIDE ==
+  from the meadow to the road: no way
+  a gate is built, but there is no signpost yet: no way
+  with a signpost: through the gate
+  from the wood:   no way
+  from the kiosk to the kitchen in the wood: across the campsite
+
+== A HATCH THAT ONLY OPENS OUTWARDS ==
+  the kitchen orders bread from outside: through the hatch
+  somebody outside walks straight into the wood: no way in
+
+== WHO MAY KNOCK AT WHICH TENT ==
+  a hiker at the counter of the kiosk (443):   yes
+  a hiker at the back door of the kiosk (22):  no
+  the kiosk at the hatch of the kitchen (5432): yes
+  another tent on the meadow tries the same:    no
+
+== A FENCE ROUND THE WHOLE WOOD ==
+  the kiosk goes in: yes, the loud neighbour: no
+  and the answer to the kiosk comes out again: no
+  the fence has to be told that as well: yes

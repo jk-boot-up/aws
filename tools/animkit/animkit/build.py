@@ -84,7 +84,8 @@ def run(target, voice=True):
     source = docs / "animation.story"
     if not source.exists():
         raise StoryError("no docs/animation.story")
-    story = parse(source.read_text(), (docs / "expected-output.txt").read_text())
+    output = docs / "expected-output.txt"      # A page to read has no program, and so no output.
+    story = parse(source.read_text(), output.read_text() if output.exists() else "")
     words = sum(len(c["text"].split()) for s in story["steps"] for c in s["chunks"])
     if not voice:
         return "%d steps, %d words" % (len(story["steps"]), words)

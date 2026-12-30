@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EC2 and Auto Scaling: the story, animated</title>
+<style>
+  :root { color-scheme: dark; --bg:#0f172a; --deep:#020617; --card:#1e293b; --line:#475569; --text:#e2e8f0; --soft:#a3b1c6;
+          --accent:#a78bfa; --button:#7c3aed; --ok:#34d399; --bad:#f87171; --amber:#fbbf24; }
+  :root[data-theme=light] { color-scheme: light; --bg:#f4f6fb; --deep:#ffffff; --card:#ffffff; --line:#b4bfcf; --text:#0f172a; --soft:#475569;
+          --accent:#6d28d9; --button:#6d28d9; --ok:#047857; --bad:#c0262d; --amber:#a15c07; }
+  :root[data-theme=medium] { color-scheme: dark; --bg:#2b3648; --deep:#202a3a; --card:#3a475d; --line:#6b7c98; --text:#f1f5f9; --soft:#c3cede;
+          --accent:#c4b5fd; --button:#7c3aed; --ok:#5eead4; --bad:#fca5a5; --amber:#fcd34d; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:20px; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width:1060px; margin:0 auto; }
+  h1 { font-size:1.5rem; margin:0 0 4px; }
+  .sub { color:var(--soft); margin:0 0 14px; }
+  #steps { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
+  button { font:inherit; font-size:.9rem; color:var(--text); background:var(--card); border:1px solid var(--line); border-radius:8px; padding:9px 15px; cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  button:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  #steps button { font-size:.78rem; padding:5px 11px; border-radius:999px; color:var(--soft); }
+  #steps button.seen { color:var(--text); }
+  #steps button[aria-current] { background:var(--button); border-color:var(--button); color:#fff; }
+  #stage { display:block; width:100%; height:auto; max-height:58vh; background:var(--deep); border:1px solid var(--line); border-radius:12px; }
+  .track { height:4px; background:var(--card); border-radius:4px; margin:8px 0 12px; overflow:hidden; }
+  .track i { display:block; height:100%; width:0; background:var(--accent); }
+  #say { font-size:1.12rem; line-height:1.6; min-height:6.4em; margin:0 0 12px; color:var(--soft); }
+  #say span.now { color:var(--text); font-weight:600; }
+  .controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:14px; }
+  #play { background:var(--button); border-color:var(--button); color:#fff; min-width:104px; }
+  #sound { min-width:128px; }
+  #theme { margin-left:auto; display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  #theme button { border:0; border-radius:0; padding:9px 13px; }
+  #theme button[aria-pressed=true] { background:var(--button); color:#fff; }
+  #note { color:var(--soft); font-size:.82rem; margin:0 0 12px; }
+  #note:empty { display:none; }
+  .out { background:var(--deep); border:1px solid var(--line); border-radius:12px; padding:12px 16px; min-height:9em; }
+  .out h2 { font-size:.8rem; font-weight:600; color:var(--soft); margin:0 0 6px; }
+  .out pre { margin:0; font:.86rem/1.55 ui-monospace,"SF Mono",Menlo,monospace; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .out pre .bad { color:var(--bad); }
+  .keys { color:var(--soft); font-size:.8rem; }
+  .box rect { fill:var(--card); stroke:var(--line); stroke-width:2; }
+  .box.ok rect { stroke:var(--ok); } .box.bad rect { stroke:var(--bad); } .box.amber rect { stroke:var(--amber); } .box.hot rect { stroke:var(--accent); }
+  .box .icon { font-size:28px; } .box .name { fill:var(--text); font-size:17px; font-weight:700; } .box .memo { fill:var(--soft); font-size:14.5px; }
+  .box.ok .memo { fill:var(--ok); } .box.bad .memo { fill:var(--bad); } .box.amber .memo { fill:var(--amber); }
+  .box.down rect { stroke:var(--bad); stroke-dasharray:7 6; } .box.down .icon, .box.down .name { opacity:.4; }
+  .cross { stroke:var(--bad); stroke-width:4; stroke-linecap:round; }
+  .road { stroke:var(--line); stroke-width:2; stroke-dasharray:2 7; stroke-linecap:round; }
+  .pill rect { fill:var(--accent); } .pill text { fill:var(--deep); font-size:14.5px; font-weight:700; }
+  .pill.ok rect { fill:var(--ok); } .pill.bad rect { fill:var(--bad); } .pill.amber rect { fill:var(--amber); }
+  svg text { text-anchor:middle; font-family:-apple-system,"Segoe UI",Roboto,sans-serif; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>EC2 and Auto Scaling</h1>
+  <p class="sub">A ski hire, two counters, and the first snow of the year.</p>
+  <div class="controls">
+    <button id="back">Back</button>
+    <button id="play">▶ Play</button>
+    <button id="next">Next</button>
+    <button id="again">Replay this part</button>
+    <button id="sound" aria-pressed="true">🔊 Sound on</button>
+    <span id="theme" role="group" aria-label="Colours"><button data-theme="light">Light</button><button data-theme="medium">Medium</button><button data-theme="dark">Dark</button></span>
+  </div>
+  <div id="steps" aria-label="Parts of the story"></div>
+  <svg id="stage" viewBox="0 0 1000 440" role="img" aria-label="The story as a moving picture"></svg>
+  <div class="track"><i id="bar"></i></div>
+  <p id="say"></p>
+  <p id="note" role="status"></p>
+  <div class="out"><h2>What the real program prints</h2><pre id="out"></pre></div>
+  <p class="keys">Keys: space plays and pauses, left and right change the part, M turns the sound on or off.</p>
+</div>
+<script>
+(function () {
+"use strict";
+var STORY = {"nodes":[{"id":"guests","col":0.0,"row":1.0,"icon":"⛷️","name":"Guests"},{"id":"manager","col":1.0,"row":0.0,"icon":"🧑‍💼","name":"Manager (Auto Scaling)"},{"id":"sheet","col":1.0,"row":2.0,"icon":"📄","name":"Sheet"},{"id":"one","col":2.0,"row":0.0,"icon":"🏪","name":"Counter"},{"id":"two","col":2.0,"row":1.0,"icon":"🏪","name":"Counter"},{"id":"more","col":2.0,"row":2.0,"icon":"🏪","name":"More counters"}],"steps":[{"title":"A Counter by the Hour","say":["A ski hire in the mountains needs a counter. You do not have to build it. You can rent one, and pay only while it is open.","There are small ones and big ones. Some have more room for memory, and some for thinking.","Start small. You can always change it later."],"at":[0.3,11.96,20.1],"len":25.95,"do":[{"k":">","who":["guests","one"],"label":"skis, please","tone":"","t":0.3,"d":1.5},{"k":"=","who":["one"],"label":"small: 1 GB","tone":"","t":11.96,"d":1.5},{"k":"=","who":["two"],"label":"bigger: 8 GB","tone":"","t":11.96,"d":1.5},{"k":"=","who":["more"],"label":"for a lot of memory: 32 GB","tone":"","t":11.96,"d":1.5}],"out":["  t3.micro: 2 processors, 1 GB of memory","  t3.large: 2 processors, 8 GB of memory","  r7g.xlarge: 4 processors, 32 GB of memory","  a small one is ordered, it is: running"],"outAt":20.1},{"title":"Closed for the Night","say":["In the evening, the counter is closed. It costs almost nothing then. Only the cellar with the skis still has to be paid for.","In the morning it opens again. And while it was closed, somebody made it bigger. The number at the door is still the same.","But if you give it back for good, it is gone. With everything that was in it."],"at":[0.3,12.65,23.86],"len":31.75,"do":[{"k":"=","who":["one"],"label":"stopped","tone":"amber","t":0.3,"d":1.5},{"k":"=","who":["one"],"label":"open, and bigger","tone":"ok","t":12.65,"d":1.5},{"k":">","who":["guests","one"],"label":"skis, please","tone":"","t":12.65,"d":1.5},{"k":"-","who":["one"],"label":"","tone":"","t":23.86,"d":1.5}],"out":["  in the evening: stopped, the disk is still there: true","  in the morning: running, now as t3.large, the same inner address: true","  given back for good: terminated"],"outAt":23.86},{"title":"One Sheet for All Counters","say":["Soon there are several counters. They should all look the same. So everything is written on one sheet. What size, what is inside.","And a manager gets three numbers. At least two, at most six, and now two, please.","Not both on the same side of the valley. If there is a power cut, one of them stays open."],"at":[0.3,13.25,21.83],"len":31.41,"do":[{"k":"=","who":["sheet"],"label":"size, contents","tone":"","t":0.3,"d":1.5},{"k":">","who":["sheet","manager"],"label":"like this","tone":"","t":13.25,"d":1.5},{"k":">","who":["manager","one"],"label":"open","tone":"ok","t":14.75,"d":1.5},{"k":">","who":["manager","two"],"label":"open","tone":"ok","t":16.25,"d":1.5}],"out":["  at least two, at most six, now open: 2"],"outAt":21.83},{"title":"A Counter Breaks Down","say":["One night, the roof of a counter comes down.","Nobody has to be woken. The manager counts. Two are wanted, and one is there. So a new one is ordered, from the same sheet.","Whoever does it like that should never keep the only copy of anything in a counter."],"at":[0.3,4.68,17.48],"len":24.89,"do":[{"k":"!","who":["one"],"label":"","tone":"","t":0.3,"d":1.5},{"k":"=","who":["one"],"label":"closed","tone":"bad","t":0.3,"d":1.5},{"k":"=","who":["manager"],"label":"2 wanted, 1 there","tone":"amber","t":4.68,"d":1.5},{"k":">","who":["sheet","manager"],"label":"like this","tone":"","t":4.68,"d":1.5},{"k":">","who":["manager","more"],"label":"open","tone":"ok","t":6.18,"d":1.5},{"k":"=","who":["manager"],"label":"2 wanted, 2 there","tone":"ok","t":7.68,"d":1.5}],"out":["  one is gone, open again: 2, of these new: 1"],"outAt":17.48},{"title":"The First Snow","say":["And then it snows. At eleven, a hundred and eighty guests are there. At noon, more than four hundred.","The manager has one goal. About sixty guests for each counter. If there are twice as many, twice as many counters are needed.","In the afternoon it gets quiet. Now the manager closes them again, but slowly, one after the other. Perhaps another bus is on its way.","Open quickly, and close slowly. That is much better than the other way round."],"at":[0.3,10.36,22.4,35.26],"len":43.63,"do":[{"k":"^","who":["one"],"label":"","tone":"","t":0.3,"d":1.5},{"k":">","who":["guests","one"],"label":"skis!","tone":"","t":0.3,"d":1.5},{"k":"+","who":["guests","two"],"label":"skis!","tone":"","t":0.3,"d":1.5},{"k":"=","who":["manager"],"label":"goal: 60 each","tone":"","t":10.36,"d":1.5},{"k":">","who":["manager","more"],"label":"4 more, quickly","tone":"ok","t":10.36,"d":1.5},{"k":"=","who":["more"],"label":"6 counters open","tone":"ok","t":11.86,"d":1.5},{"k":">","who":["manager","more"],"label":"close one","tone":"","t":22.4,"d":1.5},{"k":"=","who":["more"],"label":"5, then 4, then 3","tone":"","t":23.9,"d":1.5}],"out":["   9:00   40 guests,  20 for each of 2 counters -> 2","  10:00   60 guests,  30 for each of 2 counters -> 2","  11:00  180 guests,  90 for each of 2 counters -> 3","  12:00  420 guests, 140 for each of 3 counters -> 6","  13:00  480 guests,  80 for each of 6 counters -> 6","  14:00  300 guests,  50 for each of 6 counters -> 5","  15:00  120 guests,  24 for each of 5 counters -> 4","  16:00   40 guests,  10 for each of 4 counters -> 3"],"outAt":35.26},{"title":"What the Day Costs","say":["In the evening, they add it up. With the manager, it was thirty one hours, for all counters together.","With six counters, open all day, it would have been forty eight.","And with only two? That would be cheap. But at noon, two hundred and forty guests would stand at each of them."],"at":[0.3,8.97,14.53],"len":25.63,"do":[{"k":"=","who":["manager"],"label":"31 hours","tone":"ok","t":0.3,"d":1.5},{"k":"=","who":["more"],"label":"always 6: 48 hours","tone":"bad","t":8.97,"d":1.5},{"k":"=","who":["two"],"label":"240 guests","tone":"bad","t":14.53,"d":1.5}],"out":["  counter hours with the manager: 31","  six counters, open all day:     48","  two counters, open all day:     16, and at noon 240 guests at each of them"],"outAt":14.53},{"title":"Only at the Real AWS","say":["Our counters are only lines on a list. Nobody can walk in, and no program runs there.","The broken one was really replaced, by the stand-in itself. But it does not count guests. So during the snow, our own program was the manager.","At the real Amazon, it takes some minutes until the snow is noticed, and until a new counter is ready. So do not plan too tightly."],"at":[0.3,9.38,22.9],"len":35.14,"do":[{"k":"=","who":["one"],"label":"only on a list","tone":"amber","t":0.3,"d":1.5},{"k":"=","who":["manager"],"label":"played by our program","tone":"amber","t":9.38,"d":1.5},{"k":"=","who":["more"],"label":"ready in some minutes","tone":"amber","t":22.9,"d":1.5}],"out":[],"outAt":22.9},{"title":"What to Remember","say":["Rent computers as you need them, and describe them on one sheet. Then any of them can be replaced.","And let somebody else count. Up quickly, down slowly, and never less than two."],"at":[0.3,8.95],"len":17.69,"do":[{"k":">","who":["sheet","manager"],"label":"all the same","tone":"ok","t":0.3,"d":1.5},{"k":">","who":["manager","one"],"label":"at least two","tone":"ok","t":8.95,"d":1.5},{"k":">","who":["manager","more"],"label":"and more when it snows","tone":"ok","t":10.45,"d":1.5}],"out":[],"outAt":8.95}]};
+var $ = function (id) { return document.getElementById(id); };
+var NS = "http://www.w3.org/2000/svg", svg = $("stage"), W = 1000, H = 440, BW = 196, BH = 104;
+var steps = STORY.steps, step = 0, t = 0, playing = false, last = 0, seen = {};
+var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// ---------- memory of the viewer's choices ----------
+function recall(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }
+function keep(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+var sound = recall("story-sound", "on") === "on";
+var THEMES = ["light", "medium", "dark"], theme = recall("story-theme", window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+
+if (THEMES.indexOf(theme) < 0) theme = "dark";
+
+// ---------- sound: always plays along, the button only mutes it ----------
+// A clip that is missing is replaced by a plain clock.
+var clip = new Audio(), hasClip = false;
+clip.preload = "auto";
+clip.addEventListener("error", function () { hasClip = false; $("note").textContent = "The sound files are not here. Make them with: tools/animkit/animkit.sh build <project>"; });
+function load(i) { hasClip = true; $("note").textContent = ""; clip.src = "audio/step-" + (i + 1) + ".m4a"; clip.muted = !sound; }
+function startClip() {
+  if (!hasClip) return;
+  try { clip.currentTime = t; } catch (e) {}
+  var p = clip.play(), mine = clip.src;
+  if (p) p.catch(function (e) {
+    if (clip.src !== mine || e.name === "AbortError") return;
+    if (e.name === "NotAllowedError") pause(); else hasClip = false;
+  });
+}
+
+// ---------- the picture ----------
+function el(name, attrs, parent, text) {
+  var e = document.createElementNS(NS, name);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+var maxCol = 0, maxRow = 0, at = {}, boxes = {};
+STORY.nodes.forEach(function (n) { maxCol = Math.max(maxCol, n.col); maxRow = Math.max(maxRow, n.row); });
+STORY.nodes.forEach(function (n) {
+  at[n.id] = { x: maxCol ? 122 + n.col * (W - 244) / maxCol : W / 2, y: maxRow ? 76 + n.row * (H - 152) / maxRow : H / 2 };
+});
+var roads = el("g", {}, svg), boxLayer = el("g", {}, svg), pills = el("g", {}, svg);
+function wrap(text, size) {
+  var lines = [""];
+  text.split(" ").forEach(function (w) {
+    var i = lines.length - 1;
+    if (lines[i] && (lines[i] + " " + w).length > size) lines.push(w); else lines[i] += (lines[i] ? " " : "") + w;
+  });
+  return lines;
+}
+STORY.nodes.forEach(function (n) {
+  var g = el("g", { "class": "box", transform: "translate(" + at[n.id].x + "," + at[n.id].y + ")" }, boxLayer);
+  el("rect", { x: -BW / 2, y: -BH / 2, width: BW, height: BH, rx: 12 }, g);
+  el("text", { "class": "icon", y: -17 }, g, n.icon);
+  el("text", { "class": "name", y: 8 }, g, n.name);
+  var memo = [el("text", { "class": "memo", y: 27 }, g), el("text", { "class": "memo", y: 44 }, g)];
+  var cross = el("path", { "class": "cross", d: "M" + (BW / 2 - 28) + " " + (-BH / 2 + 12) + "l14 14m0 -14l-14 14" }, g);
+  boxes[n.id] = { g: g, memo: memo, cross: cross };
+});
+function edge(a, b) {               // where the line from a to b leaves a's box
+  var dx = b.x - a.x, dy = b.y - a.y, s = Math.min(BW / 2 / Math.abs(dx || 1e-6), BH / 2 / Math.abs(dy || 1e-6));
+  return { x: a.x + dx * s, y: a.y + dy * s };
+}
+
+// Everything on the picture follows from (step, time), so pausing and jumping are always right.
+function stateAt(s, time) {
+  var st = { shown: {}, down: {}, memo: {}, moves: [], roads: [], hot: {} };
+  for (var i = 0; i <= s; i++) {
+    st.memo = {};
+    steps[i].do.forEach(function (a) {
+      if (i === s && a.t > time) return;
+      if (a.k === "-") { a.who.forEach(function (w) { delete st.shown[w]; }); return; }
+      a.who.forEach(function (w) { st.shown[w] = true; });
+      if (a.k === "!") a.who.forEach(function (w) { st.down[w] = true; });
+      if (a.k === "^") a.who.forEach(function (w) { delete st.down[w]; });
+      if (a.k === "=") st.memo[a.who[0]] = a;
+      if (i === s && ">+x".indexOf(a.k) >= 0) {
+        st.roads.push(a);
+        var p = (time - a.t) / a.d;
+        if (p < 1 || (a.k === "x" && p < 1.8)) st.moves.push({ a: a, p: p });
+        else if (p < 1.4 && a.k !== "x") st.hot[a.who[1]] = true;
+      }
+    });
+  }
+  return st;
+}
+var known = {};
+function firstSeen() {              // the moment each box appears, so it fades in only once
+  known = {};
+  steps.forEach(function (s, i) { s.do.forEach(function (a) {
+    if (a.k === "-") { a.who.forEach(function (w) { delete known[w]; }); return; }
+    a.who.forEach(function (w) { if (!known[w]) known[w] = { s: i, t: a.t }; });
+  }); });
+}
+firstSeen();
+function draw() {
+  var s = steps[step], st = stateAt(step, t);
+  STORY.nodes.forEach(function (n) {
+    var b = boxes[n.id], k = known[n.id], shown = n.id in st.shown, m = st.memo[n.id];
+    b.g.style.opacity = !shown ? 0 : k && k.s === step ? Math.min(1, Math.max(0, (t - k.t) / 0.4)) : 1;
+    b.g.setAttribute("class", "box " + (st.down[n.id] ? "down" : m && m.tone ? m.tone : st.hot[n.id] ? "hot" : ""));
+    b.cross.style.display = st.down[n.id] ? "" : "none";
+    var lines = m ? wrap(m.label, 25) : [];
+    b.memo[0].textContent = lines[0] || ""; b.memo[1].textContent = lines.slice(1).join(" ");
+  });
+  roads.textContent = ""; pills.textContent = "";
+  st.roads.forEach(function (a) {
+    var A = at[a.who[0]], B = at[a.who[1]], p = edge(A, B), q = edge(B, A);
+    el("line", { "class": "road", x1: p.x, y1: p.y, x2: q.x, y2: q.y }, roads);
+  });
+  st.moves.forEach(function (m) {
+    var a = m.a, A = at[a.who[0]], B = at[a.who[1]], blocked = a.k === "x";
+    var p = Math.min(m.p, blocked ? 0.5 : 1), e = blocked ? p : p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+    if (calm) e = 0.5;
+    var x = A.x + (B.x - A.x) * e, y = A.y + (B.y - A.y) * e, w = a.label.length * 8 + 26;
+    x = Math.max(w / 2 + 4, Math.min(W - w / 2 - 4, x));
+    var stuck = blocked && m.p >= 0.5;
+    if (stuck && !calm) x += Math.sin((m.p - .5) * 40) * 5 * Math.max(0, 1 - (m.p - .5) * 1.6);
+    var g = el("g", { "class": "pill " + (stuck ? "bad" : a.tone), transform: "translate(" + x + "," + y + ")" }, pills);
+    el("rect", { x: -w / 2, y: -16, width: w, height: 32, rx: 16 }, g);
+    el("text", { y: 5 }, g, (stuck ? "✗ " : "") + a.label);
+  });
+  // the words, with the sentence being spoken in bold
+  var now = 0;
+  s.at.forEach(function (x, i) { if (t >= x) now = i; });
+  [].forEach.call($("say").children, function (c, i) { c.className = i === now && t < s.len - 0.05 ? "now" : ""; });
+  $("bar").style.width = 100 * Math.min(1, t / s.len) + "%";
+  $("out").style.visibility = t >= s.outAt ? "visible" : "hidden";
+}
+
+// ---------- moving through the story ----------
+function open(i) {
+  step = i; seen[i] = true;
+  var s = steps[i], say = $("say"), out = $("out");
+  say.textContent = "";
+  s.say.forEach(function (x) { var c = document.createElement("span"); c.textContent = x + " "; say.appendChild(c); });
+  out.textContent = "";
+  s.out.forEach(function (x) {
+    var c = document.createElement("span");
+    c.textContent = x.replace(/^ {2}/, "") + "\n";
+    if (/REFUSED|<-|SORRY|sorry, taken|too late|CLOSED/.test(x)) c.className = "bad";
+    out.appendChild(c);
+  });
+  if (!s.out.length) out.textContent = "Nothing yet in this part.";
+  [].forEach.call($("steps").children, function (b, k) {
+    b.className = seen[k] ? "seen" : "";
+    if (k === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+  });
+  $("back").disabled = i === 0; $("next").disabled = i === steps.length - 1;
+  clip.pause(); load(i);
+}
+function labels() {
+  $("play").textContent = playing ? "❚❚ Pause" : "▶ Play";
+  $("sound").textContent = sound ? "🔊 Sound on" : "🔇 Sound off";
+  $("sound").setAttribute("aria-pressed", String(sound));
+  [].forEach.call($("theme").children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.theme === theme)); });
+  document.documentElement.setAttribute("data-theme", theme);
+}
+function play() {
+  if (t >= steps[step].len) t = 0;
+  playing = true; last = performance.now(); startClip(); labels(); requestAnimationFrame(tick);
+}
+function pause() { playing = false; clip.pause(); labels(); draw(); }
+function go(i, from) {              // while paused, a part is shown finished
+  if (i < 0 || i >= steps.length) return;
+  open(i); t = playing || from === 0 ? 0 : steps[i].len;
+  if (playing) { last = performance.now(); startClip(); }
+  draw();
+}
+var frame = 0;
+function tick(now) {
+  if (!playing) return;
+  var id = ++frame, dt = Math.min(0.25, Math.max(0, (now - last) / 1000)), len = steps[step].len;
+  last = now;
+  if (hasClip && !clip.paused && clip.readyState > 1) t = Math.max(t, clip.currentTime);
+  else if (!hasClip || clip.ended) t += dt;
+  if (t >= len - 0.03) {
+    if (step < steps.length - 1) go(step + 1, 0);
+    else { t = len; pause(); return; }
+  }
+  draw();
+  requestAnimationFrame(function (n) { if (id === frame) tick(n); });
+}
+// A page to read has no program, so there is no output to show.
+if (!steps.some(function (s) { return s.out.length; })) $("out").parentNode.style.display = "none";
+steps.forEach(function (s, i) {
+  var b = document.createElement("button");
+  b.textContent = s.title; b.onclick = function () { go(i); };
+  $("steps").appendChild(b);
+});
+$("play").onclick = function () { if (playing) pause(); else play(); };
+$("back").onclick = function () { go(step - 1); };
+$("next").onclick = function () { go(step + 1); };
+$("again").onclick = function () { t = 0; if (playing) startClip(); else play(); };
+$("sound").onclick = function () { sound = !sound; clip.muted = !sound; keep("story-sound", sound ? "on" : "off"); labels(); };
+[].forEach.call($("theme").children, function (b) { b.onclick = function () { theme = b.dataset.theme; keep("story-theme", theme); labels(); }; });
+document.addEventListener("keydown", function (e) {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === " ") { e.preventDefault(); $("play").click(); }
+  else if (e.key === "ArrowLeft") go(step - 1);
+  else if (e.key === "ArrowRight") go(step + 1);
+  else if (e.key === "m" || e.key === "M") $("sound").click();
+});
+window.story = { state: function () { return { step: step, t: t, playing: playing, sound: sound, muted: clip.muted, hasClip: hasClip, clipTime: clip.currentTime }; } };
+open(0); t = steps[0].len; labels(); draw();
+})();
+</script>
+</body>
+</html>

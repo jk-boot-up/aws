@@ -71,24 +71,28 @@ Keeping passwords, keys and logins safe.
 
 ## Networks and servers
 
+Folder: [`servers/`](servers/)
+
 Your own piece of the network, and the computers in it.
 
 | Topic | Without an account |
 | --- | --- |
-| VPC (planned) | works partly |
-| EC2 and Auto Scaling (planned) | works partly |
-| Load balancers (planned) | works partly |
-| ECS and Fargate (planned) | works partly |
+| [VPC](servers/vpc/) | works partly |
+| [EC2 and Auto Scaling](servers/ec2/) | works partly |
+| [Load balancers](servers/load-balancers/) | works partly |
+| [ECS and Fargate](servers/ecs/) | works partly |
 
 ## Databases
+
+Folder: [`databases/`](databases/)
 
 Databases that Amazon looks after.
 
 | Topic | Without an account |
 | --- | --- |
-| RDS and Aurora (planned) | works partly |
-| ElastiCache (planned) | works partly |
-| Which database for what (planned) | a page to read |
+| [RDS and Aurora](databases/rds/) | works partly |
+| [ElastiCache](databases/elasticache/) | works partly |
+| [Which database for what](databases/choosing/) | a page to read |
 
 ## Running it safely
 

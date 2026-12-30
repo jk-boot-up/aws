@@ -30,6 +30,7 @@ So spread what is important over several zones.
 
 # The Next Valley Knows Nothing
 There is also a valley in Tokyo. The gardener puts up a box for orders in Ireland.
+^ house1
 = office : 1 box for orders : ok
 And in Tokyo? There is no box. The valleys do not tell each other anything.
 = tokyo : no box : amber
